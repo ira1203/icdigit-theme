@@ -41,6 +41,14 @@ add_filter( 'style_loader_tag', function ( $tag, $handle ) {
 	return $done ? $late . '<noscript>' . trim( $tag ) . "</noscript>\n" : $tag;
 }, 10, 2 );
 
+/* The accessibility widget comes from another server. "defer" lets the page finish first; the widget works the same. */
+add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+	if ( 'ea11y-widget' !== $handle || preg_match( '/\s(defer|async)[\s>=]/', $tag ) ) {
+		return $tag;
+	}
+	return str_replace( ' src=', ' defer src=', $tag );
+}, 10, 2 );
+
 /* assets/theme.js loads reCAPTCHA when a visitor starts using a form (see recaptcha() there). */
 add_action( 'wp_enqueue_scripts', function () {
 	wp_dequeue_script( 'wpcf7-recaptcha' );
@@ -80,6 +88,10 @@ add_filter( 'render_block_core/query', function ( $html, $block ) {
 	$lead = false !== strpos( $class, ' is-lead ' );
 	$tags = new WP_HTML_Tag_Processor( $html );
 	while ( $tags->next_tag( array( 'tag_name' => 'img', 'class_name' => 'wp-post-image' ) ) ) {
+		/* On the home page the cards start far below the first screen. */
+		if ( is_front_page() ) {
+			$tags->set_attribute( 'loading', 'lazy' );
+		}
 		$auto = 'lazy' === $tags->get_attribute( 'loading' ) ? 'auto, ' : '';
 		$tags->set_attribute( 'sizes', $auto . '(max-width: 559px) 92vw, (max-width: 899px) 46vw, ' . ( $lead ? '820px' : '400px' ) );
 		$lead = false;

@@ -36,7 +36,8 @@ function icd_gtm_id() {
 }
 add_action( 'wp_head', function () {
 	if ( icd_gtm_id() ) {
-		printf( "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','%s');</script>\n", esc_js( icd_gtm_id() ) );
+		/* Three seconds after the page has loaded, or on the first move, tap, scroll or key, so that it never competes with the page itself. */
+		printf( "<script>(function(w,d,i){w.dataLayer=w.dataLayer||[];var on=['pointerdown','pointermove','touchstart','keydown','scroll'],done;function go(){if(done)return;done=1;on.forEach(function(n){w.removeEventListener(n,go,true)});w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)}on.forEach(function(n){w.addEventListener(n,go,{capture:true,passive:true})});w.addEventListener('load',function(){setTimeout(go,3000)})})(window,document,'%s');</script>\n", esc_js( icd_gtm_id() ) );
 	}
 }, 20 );
 add_action( 'wp_body_open', function () {
