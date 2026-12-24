@@ -27,7 +27,6 @@ function icd_review_form_markup() {
 		'<label>שם החברה [text your-company autocomplete:organization]</label>' . "\n\n" .
 		'<label>כתובת האתר [url your-site autocomplete:url]</label>' . "\n\n" .
 		'<label>ההמלצה [textarea* your-message]</label>' . "\n\n" .
-		'<label>תמונה או לוגו (לא חובה, עד 3MB) [file your-photo limit:3mb filetypes:jpg|jpeg|png|webp]</label>' . "\n\n" .
 		icd_form_privacy( 'פרסום ההמלצה באתר' ) . "\n\n" .
 		'[submit "שליחת ההמלצה"]';
 }
@@ -70,7 +69,6 @@ add_action( 'admin_init', function () {
 		icd_create_form( ICD_REVIEW_TITLE, icd_review_form_markup(), array(
 			'subject'     => 'המלצה חדשה מהאתר: [your-name]',
 			'body'        => "שם: [your-name]\nאימייל: [your-email]\nחברה: [your-company]\nאתר: [your-site]\n\n[your-message]",
-			'attachments' => '[your-photo]',
 		) );
 	} catch ( Throwable $e ) {
 		error_log( 'ICDigit forms: ' . $e->getMessage() ); // phpcs:ignore
