@@ -10,9 +10,9 @@ function icd_demo_palettes() {
 		'mandarin' => array( 'מנדרינה', '#ff7a3d', '#3a1405', '#fff3ea', '#3a1405', '#ffb92e', '#ff5a4e' ),
 		'aqua'     => array( 'אקווה', '#2cc5cf', '#06323a', '#e6f9f8', '#07333d', '#7be8b0', '#18a0e0' ),
 		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d', '#8a3ffc', '#38b6ff' ),
-		'pink'     => array( 'ורוד פופ', '#ff72b1', '#45082a', '#fff0f6', '#4a0d30', '#ffa98a', '#f04fd0' ),
-		'lime'     => array( 'ליים', '#9be15d', '#17330f', '#f3fbe8', '#1b3a1a', '#e3f25a', '#2fc98a' ),
-		'sky'      => array( 'לילך שמיים', '#9d8cff', '#1b1450', '#f1f0ff', '#211a55', '#6fd0ff', '#d08bff' ),
+		'berry'    => array( 'פטל', '#cf1f5f', '#ffffff', '#fdf0f4', '#3f0a22', '#8a1a6b', '#ff6a8f' ),
+		'emerald'  => array( 'אמרלד', '#0b7d5c', '#ffffff', '#e9f7f1', '#07332c', '#0a5663', '#3fdc9c' ),
+		'violet'   => array( 'סגול עמוק', '#6a28d0', '#ffffff', '#f4effe', '#210a4a', '#37128a', '#c07bff' ),
 	);
 }
 
@@ -35,7 +35,7 @@ function icd_demo_sites() {
 		),
 		'food'    => array(
 			'label' => 'מסעדה',
-			'color' => 'lime',
+			'color' => 'emerald',
 			'wide'  => true,
 			'nav'   => array( 'תפריט', 'אירועים', 'משלוחים', 'איך מגיעים' ),
 			'act'   => 'הזמנת שולחן',
@@ -77,7 +77,7 @@ function icd_demo_sites() {
 		),
 		'clinic'  => array(
 			'label' => 'קליניקה',
-			'color' => 'pink',
+			'color' => 'berry',
 			'nav'   => array( 'טיפולים', 'מוצרים', 'הצוות', 'שאלות' ),
 			'act'   => 'קביעת תור',
 			'title' => 'העור שלך, בידיים טובות',
@@ -90,7 +90,7 @@ function icd_demo_sites() {
 		),
 		'hotel'   => array(
 			'label' => 'מלון בוטיק',
-			'color' => 'sky',
+			'color' => 'violet',
 			'wide'  => true,
 			'nav'   => array( 'חדרים', 'ספא', 'מסעדה', 'גלריה' ),
 			'act'   => 'הזמנת חדר',
