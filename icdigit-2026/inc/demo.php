@@ -135,9 +135,9 @@ function icd_demo_site( $key, $s, $hidden ) {
 	?>
 <div class="mk<?php echo empty( $s['wide'] ) ? '' : ' is-wide'; ?>" data-site="<?php echo esc_attr( $key ); ?>" data-color="<?php echo esc_attr( $s['color'] ); ?>"<?php echo $hidden ? ' hidden' : ''; ?>>
 	<?php if ( ! empty( $s['note'] ) ) : ?><div class="mk-note"><?php echo esc_html( $s['note'] ); ?></div><?php endif; ?>
-	<div class="mk-top"><b><i class="mk-logo">הלוגו שלך</i><?php echo $name; // phpcs:ignore ?></b><span class="mk-nav"><?php echo $list( $s['nav'], 'span' ); // phpcs:ignore ?></span>
+	<div class="mk-top"><b><i class="mk-logo">לוגו</i><?php echo $name; // phpcs:ignore ?></b><span class="mk-nav"><?php echo $list( $s['nav'], 'span' ); // phpcs:ignore ?></span>
 		<?php if ( 'cart' === $s['act'] ) : ?><span class="mk-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span class="mk-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><em>2</em></span></span>
-		<?php else : ?><span class="mk-act"><?php echo esc_html( $s['act'] ); ?></span><?php endif; ?><i class="mk-burger"></i></div>
+		<?php else : ?><span class="mk-act"><?php echo esc_html( $s['act'] ); ?></span><?php endif; ?><i class="mk-burger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></i></div>
 	<div class="mk-hero"><?php echo $img( $key, 1100, 825 ); // phpcs:ignore ?><div class="mk-copy"><strong><?php echo esc_html( $s['title'] ); ?></strong><p><?php echo esc_html( $s['text'] ); ?></p>
 		<?php if ( empty( $s['find'] ) ) : ?><span class="mk-btn"><?php echo esc_html( $s['cta'] ); ?></span>
 		<?php else : ?><div class="mk-find"><?php foreach ( $s['find'] as $f ) { printf( '<span><small>%s</small>%s</span>', esc_html( $f[0] ), esc_html( $f[1] ) ); } ?><span class="mk-btn"><?php echo esc_html( $s['cta'] ); ?></span></div><?php endif; ?></div></div>

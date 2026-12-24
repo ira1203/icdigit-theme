@@ -315,13 +315,12 @@ header.wp-block-template-part{position:sticky;top:0;z-index:50;background:#fff}
 .mk-note{background:var(--deep);color:#fff;text-align:center;font-size:.8125rem;padding:.3rem}
 .mk-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1.25rem;padding:.8rem 1.4rem;background:#fff}
 .mk-top>b{display:flex;align-items:center;gap:.55rem;min-width:0;font-size:1.125rem}.mk-top>b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mk-logo{flex:none;padding:.3rem .6rem;border:1.5px dashed currentColor;border-radius:var(--r);background:var(--tint);color:var(--deep);font-size:.8125rem;font-weight:600;line-height:1.35;white-space:nowrap}
-.demo[data-look=soft] .mk-logo{border-radius:99px}
+.mk-logo{flex:none;display:grid;place-items:center;width:2.625rem;height:2.625rem;border-radius:50%;background:var(--g);color:var(--on);font-size:.8125rem;font-weight:600;line-height:1}
 .mk-nav{display:flex;gap:1.15rem;margin-inline:auto;font-size:.9rem;white-space:nowrap}
 .mk-act{flex:none;padding:.4rem .95rem;border-radius:var(--r);background:var(--g);color:var(--on);font-weight:600;font-size:.875rem}
 .mk-icons{display:flex;gap:.9rem}.mk-icons svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 .mk-cart{position:relative}.mk-cart em{position:absolute;top:-6px;inset-inline-start:-8px;width:17px;height:17px;border-radius:50%;background:var(--c);color:var(--on);font:700 .6875rem/17px var(--wp--preset--font-family--google-sans);text-align:center}
-.mk-burger{display:none;flex:none;width:21px;height:14px;border-block:2px solid;position:relative}.mk-burger::after{content:"";position:absolute;inset:4px 0 auto;border-top:2px solid}
+.mk-burger{display:none;flex:none;width:24px;height:24px}.mk-burger svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .mk-hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--tint);min-height:21rem}
 .mk-hero>img{grid-column:2;grid-row:1;height:100%;min-height:0;position:relative}
 .mk-copy{grid-column:1;grid-row:1;align-self:center;padding:2rem 1.75rem}
