@@ -93,7 +93,7 @@ add_filter( 'wpcf7_form_elements', function ( $html ) {
 	if ( ! icd_recaptcha_on() ) {
 		return $html;
 	}
-	return $html . '<p class="form-recaptcha">הטופס מוגן באמצעות reCAPTCHA של Google. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">פרטיות</a> · <a href="https://policies.google.com/terms" target="_blank" rel="noopener">תנאים</a></p>';
+	return $html . '<p class="form-recaptcha" data-sitekey="' . esc_attr( WPCF7_RECAPTCHA::get_instance()->get_sitekey() ) . '">הטופס מוגן באמצעות reCAPTCHA של Google. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">פרטיות</a> · <a href="https://policies.google.com/terms" target="_blank" rel="noopener">תנאים</a></p>';
 }, 5 );
 
 /*
@@ -117,13 +117,6 @@ foreach ( array( 'cacsp_option_always_scripts', 'cacsp_option_always_frames' ) a
 	add_filter( "default_option_$icd_option", $icd_allow );
 }
 unset( $icd_option, $icd_allow );
-
-/* Load reCAPTCHA only on pages that contain a form. */
-add_action( 'wp_footer', function () {
-	if ( empty( $GLOBALS['icd_has_form'] ) ) {
-		wp_dequeue_script( 'wpcf7-recaptcha' );
-	}
-}, 1 );
 
 /* A hidden field that people never see and bots fill in. Added to every Contact Form 7 form. */
 add_filter( 'wpcf7_form_elements', function ( $html ) {

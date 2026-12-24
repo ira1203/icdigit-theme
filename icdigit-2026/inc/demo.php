@@ -126,8 +126,8 @@ function icd_demo_radio( $name, $options, $class = '' ) {
 }
 
 function icd_demo_site( $key, $s, $hidden ) {
-	$img  = function ( $file, $w, $h ) {
-		return sprintf( '<img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">', esc_url( get_theme_file_uri( "assets/demo/$file.webp" ) ), $w, $h );
+	$img  = function ( $file, $w, $h, $small, $sizes ) {
+		return sprintf( '<img src="%s" srcset="%s" sizes="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">', esc_url( get_theme_file_uri( "assets/demo/$file.webp" ) ), esc_attr( icd_srcset( "assets/demo/$file", $w, array( $small ) ) ), esc_attr( $sizes ), $w, $h );
 	};
 	$name = '<span data-k="name">העסק שלך</span>';
 	$list = function ( $items, $tag ) {
@@ -140,11 +140,11 @@ function icd_demo_site( $key, $s, $hidden ) {
 	<div class="mk-top"><b><i class="mk-logo">לוגו</i><?php echo $name; // phpcs:ignore ?></b><span class="mk-nav"><?php echo $list( $s['nav'], 'span' ); // phpcs:ignore ?></span>
 		<?php if ( 'cart' === $s['act'] ) : ?><span class="mk-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span class="mk-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><em>2</em></span></span>
 		<?php else : ?><span class="mk-act"><?php echo esc_html( $s['act'] ); ?></span><?php endif; ?><i class="mk-burger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></i></div>
-	<div class="mk-hero"><?php echo $img( $key, 1100, 825 ); // phpcs:ignore ?><div class="mk-copy"><strong><?php echo esc_html( $s['title'] ); ?></strong><p><?php echo esc_html( $s['text'] ); ?></p>
+	<div class="mk-hero"><?php echo $img( $key, 1100, 825, 640, '(max-width: 899px) 92vw, ' . ( empty( $s['wide'] ) ? '450px' : '900px' ) ); // phpcs:ignore ?><div class="mk-copy"><strong><?php echo esc_html( $s['title'] ); ?></strong><p><?php echo esc_html( $s['text'] ); ?></p>
 		<?php if ( empty( $s['find'] ) ) : ?><span class="mk-btn"><?php echo esc_html( $s['cta'] ); ?></span>
 		<?php else : ?><div class="mk-find"><?php foreach ( $s['find'] as $f ) { printf( '<span><small>%s</small>%s</span>', esc_html( $f[0] ), esc_html( $f[1] ) ); } ?><span class="mk-btn"><?php echo esc_html( $s['cta'] ); ?></span></div><?php endif; ?></div></div>
 	<div class="mk-sec"><div class="mk-head"><b><?php echo esc_html( $s['head'] ); ?></b><u><?php echo esc_html( $s['more'] ); ?></u></div><div class="mk-cards">
-		<?php foreach ( $s['cards'] as $i => $c ) { echo '<div>' . $img( $key . '-' . ( $i + 1 ), 420, 480 ) . sprintf( '<b>%s</b><span>%s</span><em>%s</em></div>', esc_html( $c[0] ), esc_html( $c[1] ), esc_html( $c[2] ) ); } // phpcs:ignore ?>
+		<?php foreach ( $s['cards'] as $i => $c ) { echo '<div>' . $img( $key . '-' . ( $i + 1 ), 420, 480, 280, '190px' ) . sprintf( '<b>%s</b><span>%s</span><em>%s</em></div>', esc_html( $c[0] ), esc_html( $c[1] ), esc_html( $c[2] ) ); } // phpcs:ignore ?>
 	</div></div>
 	<div class="mk-facts"><?php echo $list( $s['facts'], 'span' ); // phpcs:ignore ?></div>
 	<div class="mk-foot"><b><?php echo $name; // phpcs:ignore ?></b><span>03-5550123</span><span>© כל הזכויות שמורות</span></div>

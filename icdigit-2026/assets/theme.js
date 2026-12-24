@@ -7,6 +7,8 @@
 		get( k ) { try { return sessionStorage.getItem( k ); } catch { return null; } },
 		set( k, v ) { try { sessionStorage.setItem( k, v ); } catch {} },
 	};
+	/* After the first paint, when reading positions costs nothing. */
+	const settled = ( f ) => requestAnimationFrame( () => setTimeout( f ) );
 	let timers = [];
 	let watcher;
 
@@ -28,7 +30,7 @@
 		const list = el.querySelector( '.hero-words' );
 		if ( slot && list ) {
 			const h1 = slot.closest( 'h1' );
-			h1.setAttribute( 'aria-label', h1.innerText.replace( /\s+/g, ' ' ) );
+			h1.setAttribute( 'aria-label', Array.from( h1.childNodes, ( n ) => n.textContent ).join( ' ' ).replace( /\s+/g, ' ' ).trim() );
 			const words = list.textContent.split( ',' ).map( ( w ) => w.trim() ).filter( Boolean );
 			slot.replaceChildren( ...words.map( ( w, i ) => {
 				const s = document.createElement( 'span' );
@@ -43,11 +45,14 @@
 				const next = ( at + 1 ) % spans.length;
 				spans[ next ].style.transition = 'none';
 				spans[ next ].className = 'wait';
-				spans[ next ].offsetWidth;
-				spans[ next ].style.transition = '';
-				spans[ at ].className = 'gone';
-				spans[ next ].className = '';
+				const from = at;
 				at = next;
+				/* Two frames, so the word is in its starting place before it moves. */
+				requestAnimationFrame( () => requestAnimationFrame( () => {
+					spans[ next ].style.transition = '';
+					spans[ from ].className = 'gone';
+					spans[ next ].className = '';
+				} ) );
 			}, 2600 ) );
 		}
 
@@ -77,19 +82,27 @@
 	function reveal() {
 		if ( calm.matches || ! ( 'IntersectionObserver' in window ) ) return;
 		const items = document.querySelectorAll( '.section > h2, .section > .lede, .head, .split > *, .svc, .works .wp-block-post, .values > *, .plan, .quote-side > *, .quote-wall > *, .strip > *, .demo, .foot-cols > *' );
+		/* The observer reports every position once at the start, so nothing here has to measure the page. */
+		const known = new WeakSet();
 		watcher = new IntersectionObserver( ( seen ) => seen.forEach( ( s ) => {
+			const el = s.target;
+			if ( ! known.has( el ) ) {
+				known.add( el );
+				if ( s.boundingClientRect.top < innerHeight ) {
+					watcher.unobserve( el );
+					return;
+				}
+				const row = [ ...el.parentElement.children ].indexOf( el );
+				el.style.setProperty( '--d', ( row % 3 ) * 0.09 + 's' );
+				el.classList.add( 'rv' );
+				return;
+			}
 			if ( ! s.isIntersecting ) return;
-			s.target.classList.add( 'in' );
-			watcher.unobserve( s.target );
-			setTimeout( () => s.target.classList.remove( 'rv', 'in' ), 1700 );
+			el.classList.add( 'in' );
+			watcher.unobserve( el );
+			setTimeout( () => el.classList.remove( 'rv', 'in' ), 1700 );
 		} ), { rootMargin: '0px 0px -8% 0px' } );
-		items.forEach( ( el ) => {
-			if ( el.getBoundingClientRect().top < innerHeight ) return;
-			const row = [ ...el.parentElement.children ].indexOf( el );
-			el.style.setProperty( '--d', ( row % 3 ) * 0.09 + 's' );
-			el.classList.add( 'rv' );
-			watcher.observe( el );
-		} );
+		items.forEach( ( el ) => watcher.observe( el ) );
 	}
 
 	/* The large quote lights up word by word as it scrolls into view. */
@@ -195,6 +208,47 @@
 		} );
 	}
 
+	/*
+	 * Google reCAPTCHA v3 for Contact Form 7. It is heavy, so it loads when someone starts using a form,
+	 * and the token is made at the moment of sending. If Google cannot be reached the form is sent without
+	 * a token, and Contact Form 7 answers with its own message.
+	 */
+	function recaptcha() {
+		const note = document.querySelector( '.wpcf7 [data-sitekey]' );
+		if ( ! note ) return;
+		const key = note.dataset.sitekey;
+		let api;
+		const load = () => api || ( api = new Promise( ( ok, fail ) => {
+			const s = document.createElement( 'script' );
+			s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent( key );
+			s.onload = () => window.grecaptcha ? grecaptcha.ready( ok ) : fail( new Error( 'reCAPTCHA is missing' ) );
+			s.onerror = () => { api = null; s.remove(); fail( new Error( 'reCAPTCHA did not load' ) ); };
+			document.head.append( s );
+		} ) );
+		const warm = ( e ) => { if ( e.target.closest && e.target.closest( '.wpcf7' ) ) load().catch( () => {} ); };
+		[ 'focusin', 'pointerdown' ].forEach( ( n ) => document.addEventListener( n, warm, { passive: true } ) );
+
+		const hook = () => {
+			if ( ! window.wpcf7 || typeof wpcf7.submit !== 'function' ) return;
+			const send = wpcf7.submit;
+			const late = () => new Promise( ( ok, fail ) => setTimeout( () => fail( new Error( 'reCAPTCHA timed out' ) ), 10000 ) );
+			wpcf7.submit = ( form, options = {} ) => {
+				if ( form.dataset.sending ) return;
+				form.dataset.sending = '1';
+				const token = load().then( () => grecaptcha.execute( key, { action: 'contactform' } ) );
+				Promise.race( [ token, late() ] ).then( ( value ) => {
+					form.querySelectorAll( 'input[name="_wpcf7_recaptcha_response"]' ).forEach( ( i ) => { i.value = value; } );
+				} ).catch( ( e ) => console.error( e ) ).then( () => {
+					delete form.dataset.sending;
+					send( form, options );
+				} );
+			};
+		};
+		/* Contact Form 7 sets itself up on DOMContentLoaded; go right after it. */
+		if ( document.readyState === 'complete' ) hook();
+		else addEventListener( 'DOMContentLoaded', () => setTimeout( hook ) );
+	}
+
 	/* Cookie notice: once per visit, closed only by its button. The accessibility widget stays usable. */
 	function notice() {
 		const el = document.querySelector( '.cookie-notice' );
@@ -205,7 +259,7 @@
 		if ( ! reading ) page.inert = true;
 		const button = el.querySelector( 'button' );
 		if ( ! button ) return;
-		if ( ! reading ) el.firstElementChild.focus( { preventScroll: true } );
+		if ( ! reading ) settled( () => el.firstElementChild.focus( { preventScroll: true } ) );
 		button.addEventListener( 'click', () => {
 			document.cookie = 'icd_notice=1; path=/; SameSite=Lax' + ( location.protocol === 'https:' ? '; Secure' : '' );
 			el.hidden = true;
@@ -217,10 +271,12 @@
 		timers.forEach( clearInterval );
 		timers = [];
 		if ( watcher ) watcher.disconnect();
-		[ hero, demo, phones, prefill, quote, reveal, cards, onScroll ].forEach( ( f ) => f() );
+		[ hero, demo, phones, prefill, quote, reveal, cards ].forEach( ( f ) => f() );
+		settled( onScroll );
 	}
 	addEventListener( 'scroll', onScroll, { passive: true } );
 	window.icdStart = start;
 	start();
 	notice();
+	recaptcha();
 } )();

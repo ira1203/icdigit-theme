@@ -11,6 +11,7 @@ require __DIR__ . '/inc/forms.php';
 require __DIR__ . '/inc/project.php';
 require __DIR__ . '/inc/cookies.php';
 require __DIR__ . '/inc/links.php';
+require __DIR__ . '/inc/speed.php';
 require __DIR__ . '/inc/updates.php';
 
 add_action( 'after_setup_theme', function () {
@@ -117,6 +118,10 @@ add_filter( 'render_block_core/image', function ( $html ) {
 		$tags->set_attribute( 'width', '900' );
 		$tags->set_attribute( 'height', '600' );
 		$tags->set_attribute( 'loading', 'eager' );
+		if ( preg_match( '~/(assets/img/site-[a-z]+)\.webp~', (string) $tags->get_attribute( 'src' ), $file ) && is_readable( get_theme_file_path( $file[1] . '-480w.webp' ) ) ) {
+			$tags->set_attribute( 'srcset', icd_srcset( $file[1], 900, array( 480, 720 ) ) );
+			$tags->set_attribute( 'sizes', '(max-width: 899px) 56vw, max(360px, 30vw)' );
+		}
 		if ( ++$n < 3 ) {
 			$tags->set_attribute( 'fetchpriority', 'high' );
 		}
