@@ -1,0 +1,4 @@
+/* Editor only: a calm, selectable version of the moving wall. */
+.editor-styles-wrapper .hero-wall{overflow:hidden}
+.editor-styles-wrapper .hero .hero-words{display:block;font-size:1rem;border:2px dashed currentColor;border-radius:12px;padding:.5rem .8rem}
+.wall-col img{width:100%!important;height:auto!important}

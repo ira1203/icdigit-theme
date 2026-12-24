@@ -1,0 +1,11 @@
+Photos in this folder come from free WordPress.com themes by Automattic (https://github.com/Automattic/themes), cropped and resized.
+
+shop*, clinic*      AI-generated images from the themes Aether and Goodskin
+food, food-4        Saison, CC0 (foodiesfeed.com)
+food-1, 2, 3        Al Dente, CC0 (pxhere.com)
+consult, 1          Coach Ava, CC0 (stocksnap.io, rawpixel.com)
+consult-2           Course (startupstockphotos.com), CC0
+consult-3           Cortado, CC0 (foodiesfeed.com)
+consult-4           Coach Ben, CC0 (stocksnap.io)
+travel*             Montagna, Pexels licence: S Migaj, Lucas Rodriguez, Lukman Kakim, Ino Pascual, Quang Nguyen Vinh
+studio*             Jenn, Unsplash licence: Jared Rice, Spenser Sembrat, Patrick Malleret, Conscious Design, Rima Kruciene
