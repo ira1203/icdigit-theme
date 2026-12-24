@@ -167,7 +167,6 @@
 			[ 'device', 'look', 'color' ].forEach( ( n ) => { el.dataset[ n ] = val( n ).value; } );
 			sites.forEach( ( s ) => { s.hidden = s.dataset.site !== val( 'type' ).value; } );
 			el.querySelectorAll( '[data-k=name]' ).forEach( ( n ) => { n.textContent = title; } );
-			el.querySelectorAll( '[data-k=mark]' ).forEach( ( n ) => { n.textContent = [ ...title ][ 0 ]; } );
 		};
 		el.addEventListener( 'input', ( e ) => {
 			if ( e.target.name === 'icd-color' ) picked = true;

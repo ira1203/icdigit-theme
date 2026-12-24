@@ -4,15 +4,15 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-/** Colour palettes: name, main, text on main, light background, dark. */
+/** Colour palettes: name, main, text on main, light background, dark, second gradient colour, light gradient colour. */
 function icd_demo_palettes() {
 	return array(
-		'mocha'    => array( 'מוקה', '#8f6450', '#ffffff', '#f6f0ea', '#33241d' ),
-		'aqua'     => array( 'אקווה', '#85ced1', '#10333a', '#eaf6f6', '#10333a' ),
-		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d' ),
-		'bordeaux' => array( 'בורדו', '#7d2038', '#ffffff', '#faf0f1', '#3a0f1b' ),
-		'sage'     => array( 'ירוק מרווה', '#5d7250', '#ffffff', '#eff3eb', '#212b1b' ),
-		'lilac'    => array( 'לילך', '#b9a2e3', '#2b1d4a', '#f5f1fc', '#2b1d4a' ),
+		'mocha'    => array( 'מוקה', '#8f6450', '#ffffff', '#f6f0ea', '#33241d', '#6f4a3d', '#dcb99f' ),
+		'aqua'     => array( 'אקווה', '#85ced1', '#10333a', '#eaf6f6', '#10333a', '#a9dcc9', '#d9f3ea' ),
+		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d', '#7a3df0', '#8fb4ff' ),
+		'bordeaux' => array( 'בורדו', '#7d2038', '#ffffff', '#faf0f1', '#3a0f1b', '#b03052', '#f0a3a8' ),
+		'sage'     => array( 'ירוק מרווה', '#5d7250', '#ffffff', '#eff3eb', '#212b1b', '#3f5f4c', '#b9cf9f' ),
+		'lilac'    => array( 'לילך', '#b9a2e3', '#2b1d4a', '#f5f1fc', '#2b1d4a', '#eab6d6', '#dcd3fb' ),
 	);
 }
 
@@ -111,7 +111,7 @@ function icd_demo_radio( $name, $options, $class = '' ) {
 		$swatch = 'swatch' === $class;
 		$out   .= sprintf(
 			'<label%s><input type="radio" name="icd-%s" value="%s"%s%s><span>%s</span></label>',
-			$swatch ? sprintf( ' style="--s:%s;--s2:%s" title="%s"', esc_attr( $o[1] ), esc_attr( $o[3] ), esc_attr( $o[0] ) ) : '',
+			$swatch ? sprintf( ' style="--s:%s;--s2:%s;--s3:%s" title="%s"', esc_attr( $o[1] ), esc_attr( $o[5] ), esc_attr( $o[6] ), esc_attr( $o[0] ) ) : '',
 			esc_attr( $name ),
 			esc_attr( $value ),
 			$first ? ' checked' : '',
@@ -135,7 +135,7 @@ function icd_demo_site( $key, $s, $hidden ) {
 	?>
 <div class="mk<?php echo empty( $s['wide'] ) ? '' : ' is-wide'; ?>" data-site="<?php echo esc_attr( $key ); ?>" data-color="<?php echo esc_attr( $s['color'] ); ?>"<?php echo $hidden ? ' hidden' : ''; ?>>
 	<?php if ( ! empty( $s['note'] ) ) : ?><div class="mk-note"><?php echo esc_html( $s['note'] ); ?></div><?php endif; ?>
-	<div class="mk-top"><b><i class="mk-logo" data-k="mark">ע</i><?php echo $name; // phpcs:ignore ?></b><span class="mk-nav"><?php echo $list( $s['nav'], 'span' ); // phpcs:ignore ?></span>
+	<div class="mk-top"><b><i class="mk-logo">הלוגו שלך</i><?php echo $name; // phpcs:ignore ?></b><span class="mk-nav"><?php echo $list( $s['nav'], 'span' ); // phpcs:ignore ?></span>
 		<?php if ( 'cart' === $s['act'] ) : ?><span class="mk-icons"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span class="mk-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><em>2</em></span></span>
 		<?php else : ?><span class="mk-act"><?php echo esc_html( $s['act'] ); ?></span><?php endif; ?><i class="mk-burger"></i></div>
 	<div class="mk-hero"><?php echo $img( $key, 1100, 825 ); // phpcs:ignore ?><div class="mk-copy"><strong><?php echo esc_html( $s['title'] ); ?></strong><p><?php echo esc_html( $s['text'] ); ?></p>
@@ -156,7 +156,7 @@ add_shortcode( 'icd_site_demo', function () {
 	$palettes = icd_demo_palettes();
 	$css      = '';
 	foreach ( $palettes as $k => $p ) {
-		$css .= sprintf( '.demo[data-color=%s]{--c:%s;--on:%s;--tint:%s;--deep:%s}', $k, $p[1], $p[2], $p[3], $p[4] );
+		$css .= sprintf( '.demo[data-color=%s]{--c:%s;--on:%s;--tint:%s;--deep:%s;--c2:%s}', $k, $p[1], $p[2], $p[3], $p[4], $p[5] );
 	}
 	ob_start();
 	?>
@@ -164,7 +164,7 @@ add_shortcode( 'icd_site_demo', function () {
 	<style><?php echo $css; // phpcs:ignore ?></style>
 	<div class="demo-form">
 		<fieldset><label class="lbl" for="icd-name">שם העסק</label><input type="text" id="icd-name" maxlength="28" placeholder="העסק שלך" autocomplete="organization"></fieldset>
-		<fieldset><legend>תחום</legend><?php echo icd_demo_radio( 'type', wp_list_pluck( $sites, 'label' ) ); // phpcs:ignore ?></fieldset>
+		<fieldset><legend>תחום</legend><?php echo icd_demo_radio( 'type', wp_list_pluck( $sites, 'label' ), 'three' ); // phpcs:ignore ?></fieldset>
 		<fieldset><legend>צבע</legend><?php echo icd_demo_radio( 'color', $palettes, 'swatch' ); // phpcs:ignore ?></fieldset>
 		<fieldset><legend>סגנון</legend><?php echo icd_demo_radio( 'look', array( 'clean' => 'נקי', 'bold' => 'נועז', 'soft' => 'רך' ) ); // phpcs:ignore ?></fieldset>
 		<div class="wp-block-button go"><a class="wp-block-button__link wp-element-button" href="/contact/" data-demo-go>קבלת הצעת מחיר</a></div>
