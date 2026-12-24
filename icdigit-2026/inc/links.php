@@ -1,5 +1,5 @@
 <?php
-/** Links to other websites open in a new tab, in content and in template parts. */
+/** Links to other websites open in a new tab, in content and in template parts. Old addresses lead to the new ones. */
 defined( 'ABSPATH' ) || exit;
 
 function icd_external_links( $html ) {
@@ -26,3 +26,13 @@ function icd_external_links( $html ) {
 }
 add_filter( 'the_content', 'icd_external_links', 99 );
 add_filter( 'render_block_core/template-part', 'icd_external_links', 99 );
+
+/* Pages that moved: old address => new address. Used only when the old page no longer exists. */
+add_action( 'template_redirect', function () {
+	$moved = array( 'testimonial-form' => '/testimonials/#leave-testimonial' );
+	$path  = is_404() ? trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) : ''; // phpcs:ignore
+	if ( isset( $moved[ $path ] ) ) {
+		wp_safe_redirect( home_url( $moved[ $path ] ), 301 );
+		exit;
+	}
+}, 5 );
