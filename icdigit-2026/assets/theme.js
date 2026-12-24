@@ -6,6 +6,7 @@
 	const store = {
 		get( k ) { try { return sessionStorage.getItem( k ); } catch { return null; } },
 		set( k, v ) { try { sessionStorage.setItem( k, v ); } catch {} },
+		drop( k ) { try { sessionStorage.removeItem( k ); } catch {} },
 	};
 	/* After the first paint, when reading positions costs nothing. */
 	const settled = ( f ) => requestAnimationFrame( () => setTimeout( f ) );
@@ -195,18 +196,21 @@
 		} );
 		el.querySelector( '[data-demo-go]' ).addEventListener( 'click', () => {
 			const label = ( n ) => val( n ).getAttribute( 'aria-label' ) || val( n ).nextElementSibling.textContent;
-			store.set( 'icd-demo', `שלום, אשמח לקבל הצעת מחיר לאתר ל${ name.value.trim() || 'עסק שלי' }.\nתחום: ${ label( 'type' ) }\nצבע: ${ label( 'color' ) }\nסגנון: ${ label( 'look' ) }` );
+			store.set( 'icd-quote', `שלום, אשמח לקבל הצעת מחיר לאתר ל${ name.value.trim() || 'עסק שלי' }.\nתחום: ${ label( 'type' ) }\nצבע: ${ label( 'color' ) }\nסגנון: ${ label( 'look' ) }` );
 		} );
 		draw();
 	}
 
+	/* The demo's choices go into the contact form once, right after the quote button. The next page drops them. */
 	function prefill() {
-		const text = store.get( 'icd-demo' );
-		if ( ! text ) return;
-		document.querySelectorAll( '.wpcf7 textarea[name=your-message]' ).forEach( ( t ) => {
-			if ( ! t.value ) { t.value = text; t.defaultValue = text; }
-		} );
+		const text = store.get( 'icd-quote' );
+		store.drop( 'icd-quote' );
+		store.drop( 'icd-demo' ); /* the key until 1.6.2, which filled every form */
+		if ( ! text || ! /^\/contact\/?$/.test( location.pathname ) ) return;
+		const t = document.querySelector( '.wpcf7 textarea[name=your-message]' );
+		if ( t && ! t.value ) t.value = text;
 	}
+
 
 	/*
 	 * Google reCAPTCHA v3 for Contact Form 7. It is heavy, so it loads when someone starts using a form,
