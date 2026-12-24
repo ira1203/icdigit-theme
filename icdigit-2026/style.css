@@ -284,7 +284,7 @@ header.wp-block-template-part{position:sticky;top:0;z-index:50;background:#fff}
 .phones-nav{display:flex;justify-content:center;gap:.75rem;margin-top:.5rem}.phones-nav button{width:3.25rem;height:3.25rem;border:0;border-radius:50%;background:var(--ink);color:#fff;font:700 1.35rem/1 inherit;cursor:pointer}@media(max-width:600px){.phones-nav{display:none}}
 
 /* ---------- site demo ---------- */
-.demo{--c:#8f6450;--on:#fff;--tint:#f6f0ea;--deep:#33241d;--c2:#6f4a3d;--g:linear-gradient(120deg,var(--c),var(--c2));--r:10px;display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.demo{--c:#ff7a3d;--on:#3a1405;--tint:#fff3ea;--deep:#3a1405;--c2:#ffb92e;--g:linear-gradient(120deg,var(--c),var(--c2));--r:10px;display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
 .demo fieldset{border:0;padding:0;margin:0 0 1.5rem}
 .demo legend,.demo .lbl{display:block;padding:0;margin:0 0 .6rem;font-weight:700}
 .demo input[type=text]{width:100%;font:inherit;padding:.8rem 1.1rem;border:2px solid #fff;border-radius:99px;background:#fff;color:var(--ink)}

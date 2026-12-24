@@ -1,6 +1,8 @@
 Photos in this folder come from free WordPress.com themes by Automattic (https://github.com/Automattic/themes), cropped and resized.
 
-shop*               AI-generated images from the theme Dropp
+shop                WooCommerce pattern image (GPL, https://github.com/woocommerce/woocommerce)
+shop-1, 3           AI-generated images from the theme Dropp
+shop-2, 4           WooCommerce theme Purple, CC0
 clinic*             AI-generated images from the theme Goodskin
 food, food-4        Saison, CC0 (foodiesfeed.com)
 food-1, 2, 3        Al Dente, CC0 (pxhere.com)

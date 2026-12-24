@@ -7,12 +7,12 @@ defined( 'ABSPATH' ) || exit;
 /** Colour palettes: name, main, text on main, light background, dark, second gradient colour, light gradient colour. */
 function icd_demo_palettes() {
 	return array(
-		'mocha'    => array( 'מוקה', '#8f6450', '#ffffff', '#f6f0ea', '#33241d', '#6f4a3d', '#dcb99f' ),
-		'aqua'     => array( 'אקווה', '#85ced1', '#10333a', '#eaf6f6', '#10333a', '#a9dcc9', '#d9f3ea' ),
-		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d', '#7a3df0', '#8fb4ff' ),
-		'bordeaux' => array( 'בורדו', '#7d2038', '#ffffff', '#faf0f1', '#3a0f1b', '#b03052', '#f0a3a8' ),
-		'sage'     => array( 'ירוק מרווה', '#5d7250', '#ffffff', '#eff3eb', '#212b1b', '#3f5f4c', '#b9cf9f' ),
-		'lilac'    => array( 'לילך', '#b9a2e3', '#2b1d4a', '#f5f1fc', '#2b1d4a', '#eab6d6', '#dcd3fb' ),
+		'mandarin' => array( 'מנדרינה', '#ff7a3d', '#3a1405', '#fff3ea', '#3a1405', '#ffb92e', '#ff5a4e' ),
+		'aqua'     => array( 'אקווה', '#2cc5cf', '#06323a', '#e6f9f8', '#07333d', '#7be8b0', '#18a0e0' ),
+		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d', '#8a3ffc', '#38b6ff' ),
+		'pink'     => array( 'ורוד פופ', '#ff72b1', '#45082a', '#fff0f6', '#4a0d30', '#ffa98a', '#f04fd0' ),
+		'lime'     => array( 'ליים', '#9be15d', '#17330f', '#f3fbe8', '#1b3a1a', '#e3f25a', '#2fc98a' ),
+		'sky'      => array( 'לילך שמיים', '#9d8cff', '#1b1450', '#f1f0ff', '#211a55', '#6fd0ff', '#d08bff' ),
 	);
 }
 
@@ -21,21 +21,21 @@ function icd_demo_sites() {
 	return array(
 		'shop'    => array(
 			'label' => 'חנות',
-			'color' => 'mocha',
-			'note'  => 'משלוח חינם בקנייה מעל 299 ₪',
-			'nav'   => array( 'חדש', 'נשים', 'גברים', 'אביזרים' ),
+			'color' => 'mandarin',
+			'note'  => 'משלוח והרכבה חינם עד הבית',
+			'nav'   => array( 'אופניים', 'אביזרים', 'ביגוד', 'סדנה' ),
 			'act'   => 'cart',
-			'title' => 'קולקציית החורף כבר כאן',
-			'text'  => 'מעילים, תיקים וכובעים שנראים טוב גם בגשם.',
-			'cta'   => 'לקולקציה החדשה',
-			'head'  => 'הנמכרים ביותר',
+			'title' => 'אופניים שכיף לצאת איתם לעיר',
+			'text'  => 'דגמים קלים לנסיעה יומיומית, עם שירות מלא בסדנה.',
+			'cta'   => 'לכל האופניים',
+			'head'  => 'אביזרים לרכיבה',
 			'more'  => 'לכל המוצרים',
-			'cards' => array( array( 'ז׳קט בומבר', 'מידות XS עד XXL', '349 ₪' ), array( 'תיק גב לטיולים', 'עמיד במים', '289 ₪' ), array( 'כובע מצחייה', '4 צבעים', '89 ₪' ), array( 'כובע צמר', 'סריגה עבה', '79 ₪' ) ),
+			'cards' => array( array( 'תיק גב לרוכבים', 'עמיד במים', '289 ₪' ), array( 'כובע צמר', 'סריגה עבה', '79 ₪' ), array( 'כובע מצחייה', '4 צבעים', '89 ₪' ), array( 'גרביים חמים', 'כותנה וצמר', '49 ₪' ) ),
 			'facts' => array( 'משלוח עד 3 ימי עסקים', 'החלפה תוך 14 יום', 'תשלום מאובטח' ),
 		),
 		'food'    => array(
 			'label' => 'מסעדה',
-			'color' => 'bordeaux',
+			'color' => 'lime',
 			'wide'  => true,
 			'nav'   => array( 'תפריט', 'אירועים', 'משלוחים', 'איך מגיעים' ),
 			'act'   => 'הזמנת שולחן',
@@ -77,7 +77,7 @@ function icd_demo_sites() {
 		),
 		'clinic'  => array(
 			'label' => 'קליניקה',
-			'color' => 'lilac',
+			'color' => 'pink',
 			'nav'   => array( 'טיפולים', 'מוצרים', 'הצוות', 'שאלות' ),
 			'act'   => 'קביעת תור',
 			'title' => 'העור שלך, בידיים טובות',
@@ -90,7 +90,7 @@ function icd_demo_sites() {
 		),
 		'hotel'   => array(
 			'label' => 'מלון בוטיק',
-			'color' => 'sage',
+			'color' => 'sky',
 			'wide'  => true,
 			'nav'   => array( 'חדרים', 'ספא', 'מסעדה', 'גלריה' ),
 			'act'   => 'הזמנת חדר',
@@ -162,7 +162,7 @@ add_shortcode( 'icd_site_demo', function () {
 	}
 	ob_start();
 	?>
-<div class="demo" data-device="desktop" data-look="clean" data-color="mocha">
+<div class="demo" data-device="desktop" data-look="clean" data-color="mandarin">
 	<style><?php echo $css; // phpcs:ignore ?></style>
 	<div class="demo-form">
 		<fieldset><label class="lbl" for="icd-name">שם העסק</label><input type="text" id="icd-name" maxlength="28" placeholder="העסק שלך" autocomplete="organization"></fieldset>
