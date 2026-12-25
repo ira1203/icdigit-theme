@@ -9,7 +9,7 @@ function icd_demo_palettes() {
 	return array(
 		'mandarin' => array( 'מנדרינה', '#ff7a3d', '#3a1405', '#fff3ea', '#3a1405', '#ffb92e', '#ff5a4e' ),
 		'aqua'     => array( 'אקווה', '#2cc5cf', '#06323a', '#e6f9f8', '#07333d', '#7be8b0', '#18a0e0' ),
-		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d', '#8a3ffc', '#38b6ff' ),
+		'plum'     => array( 'שזיף', '#684a68', '#ffffff', '#f8f1f6', '#2f1f30', '#a05f86', '#d9a3bd' ),
 		'navy'     => array( 'נייבי', '#243b53', '#ffffff', '#eef3f8', '#14263a', '#4a6d92', '#8fb3d6' ),
 		'emerald'  => array( 'אמרלד', '#0b7d5c', '#ffffff', '#e9f7f1', '#07332c', '#0a5663', '#3fdc9c' ),
 		'ocean'    => array( 'כחול ים', '#1f4e79', '#ffffff', '#eaf3fb', '#0d2a45', '#2a78b5', '#63b3f2' ),
@@ -49,7 +49,7 @@ function icd_demo_sites() {
 		),
 		'consult' => array(
 			'label' => 'ייעוץ',
-			'color' => 'blue',
+			'color' => 'plum',
 			'nav'   => array( 'שירותים', 'אודות', 'מאמרים', 'צור קשר' ),
 			'act'   => 'תיאום שיחה',
 			'title' => 'להחליט נכון, עם מישהי שמכירה את המספרים',
