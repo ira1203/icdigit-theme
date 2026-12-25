@@ -10,9 +10,9 @@ function icd_demo_palettes() {
 		'mandarin' => array( 'מנדרינה', '#ff7a3d', '#3a1405', '#fff3ea', '#3a1405', '#ffb92e', '#ff5a4e' ),
 		'aqua'     => array( 'אקווה', '#2cc5cf', '#06323a', '#e6f9f8', '#07333d', '#7be8b0', '#18a0e0' ),
 		'blue'     => array( 'כחול זוהר', '#3b4ef0', '#ffffff', '#eef0ff', '#131a4d', '#8a3ffc', '#38b6ff' ),
-		'berry'    => array( 'פטל', '#cf1f5f', '#ffffff', '#fdf0f4', '#3f0a22', '#8a1a6b', '#ff6a8f' ),
+		'navy'     => array( 'נייבי', '#243b53', '#ffffff', '#eef3f8', '#14263a', '#4a6d92', '#8fb3d6' ),
 		'emerald'  => array( 'אמרלד', '#0b7d5c', '#ffffff', '#e9f7f1', '#07332c', '#0a5663', '#3fdc9c' ),
-		'violet'   => array( 'סגול עמוק', '#6a28d0', '#ffffff', '#f4effe', '#210a4a', '#37128a', '#c07bff' ),
+		'ocean'    => array( 'כחול ים', '#1f4e79', '#ffffff', '#eaf3fb', '#0d2a45', '#2a78b5', '#63b3f2' ),
 	);
 }
 
@@ -77,7 +77,7 @@ function icd_demo_sites() {
 		),
 		'clinic'  => array(
 			'label' => 'קליניקה',
-			'color' => 'berry',
+			'color' => 'navy',
 			'nav'   => array( 'טיפולים', 'מוצרים', 'הצוות', 'שאלות' ),
 			'act'   => 'קביעת תור',
 			'title' => 'העור שלך, בידיים טובות',
@@ -90,7 +90,7 @@ function icd_demo_sites() {
 		),
 		'hotel'   => array(
 			'label' => 'מלון בוטיק',
-			'color' => 'violet',
+			'color' => 'ocean',
 			'wide'  => true,
 			'nav'   => array( 'חדרים', 'ספא', 'מסעדה', 'גלריה' ),
 			'act'   => 'הזמנת חדר',
